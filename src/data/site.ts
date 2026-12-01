@@ -50,10 +50,10 @@ const publications: Publication[] = [
     highlights: [], links: [{ label: 'Paper (PDF)', href: '/papers/cytoset-neurocomputing.pdf' }, { label: 'Project repository', href: 'https://github.com/zms618/CytoSet' }],
   },
   {
-    id: 'single-source-domain-generalization', title: 'Single-Source Domain Generalization',
-    authors: [], venue: '', rating: '', badge: 'Under Review', role: 'First Author', status: 'Under Review', featured: false, public: true, showVenue: false,
+    id: 'single-source-domain-generalization', title: 'SCFR: Learning State-Conditioned Feature Responses for Single-Source Domain Generalization in Cell Detection',
+    authors: ['Cheng He', 'Fufeng Chen', 'Fuhai Chen', 'Weiwei Guo', 'Zhiwei Chen', 'Sheng Lian', 'Chunxu Yang', 'Jipeng Wu'], venue: 'AAAI Conference on Artificial Intelligence', rating: 'CCF-A', badge: 'AAAI 2027', role: 'First Author', status: 'Accepted', featured: true, public: true,
     summary: 'We study single-source domain generalization for medical object detection, focusing on instance-level response heterogeneity under distribution shifts. The method improves robustness across scanners and datasets without additional inference-time computation.',
-    highlights: [], links: [],
+    image: '/images/scfr-method.png', imageAlt: 'Overview of the SCFR method', imageAltZh: 'SCFR 方法框架图', highlights: [], links: [{ label: 'Paper (PDF)', href: '/papers/scfr-aaai-2027.pdf' }],
   },
   {
     id: 'multimodal-reliability-learning', title: 'Multimodal Reliability Learning',
@@ -69,7 +69,7 @@ const publications: Publication[] = [
 ];
 
 export const publicationGroups = {
-  firstAuthor: ['tg-wspis', 'cytoset', 'single-source-domain-generalization', 'multimodal-reliability-learning'],
+  firstAuthor: ['single-source-domain-generalization', 'tg-wspis', 'cytoset', 'multimodal-reliability-learning'],
   collaborative: ['counterfactual-fusion', 'dt-vg', 'morphology-steering'],
 };
 
@@ -182,7 +182,7 @@ export function getSite(lang: Lang): SiteData {
       { index: '03', title: '领域泛化与鲁棒表征学习', question: '如何让学到的表征在分布变化下保持可靠？', description: '研究单源领域泛化，以跨扫描设备、跨数据集的医学目标检测为场景，探索训练分布之外的模型鲁棒性。', tags: ['领域泛化', '鲁棒表征', '分布偏移'] },
     ],
     publications: publications.map(pub => ({ ...pub,
-      title: ({ 'single-source-domain-generalization': '单源域泛化', 'multimodal-reliability-learning': '多模态可靠性学习' } as Record<string, string>)[pub.id] ?? pub.title,
+      title: ({ 'multimodal-reliability-learning': '多模态可靠性学习' } as Record<string, string>)[pub.id] ?? pub.title,
       rating: pub.rating === 'CAS Q2' ? '中科院二区' : pub.rating,
       role: ({ 'First Author': '第一作者', 'Fourth Author': '第四作者', 'Sixth Author': '第六作者' } as Record<string, string>)[pub.role] ?? pub.role,
       summary: ({"tg-wspis":"针对图像级标签难以刻画细胞分布异质性的问题，TG-WSPIS 通过三类文本描述与软对齐共识机制实现细粒度跨模态对齐，在仅使用文本弱监督的条件下取得接近全监督的病理图像分割效果。","counterfactual-fusion":"针对文本模态样本级可信度不均的问题，CRAFT 通过跨模态一致性估计文本可信度，并利用反事实分支削弱不可靠语言信息的影响，缓解语言主导的预测偏见并提升多模态融合鲁棒性。","dt-vg":"针对单张静态无人机图像中多段轨迹语义依赖与运动一致性难以建模的问题，DT-VG 通过层级化文本编码和物理感知结构约束联合建模语义与几何信息，实现连续、合理且几何精确的轨迹预测。","cytoset":"针对检测器忽略贝塞斯达类别顺序与跨级错误方向的问题，CytoSet 通过查询语义精炼、空间分组及有序中心对齐与质量耦合，改善细粒度检测的诊断等级一致性并减少高风险细胞的降级误判。","morphology-steering":"针对可变形检测器缺乏诊断形态引导、局部采样证据不足的问题，该方法通过冻结文本原型提供语义兼容性，并在最终解码器层施加有界残差，提升细微形态差异的判别能力与跨域定位精度。","single-source-domain-generalization":"我们研究医学目标检测中的单源域泛化问题，重点关注分布偏移条件下的实例级响应异质性。该方法在不增加推理阶段计算开销的情况下，提升了跨扫描设备与跨数据集评测中的模型鲁棒性。","multimodal-reliability-learning":"我们研究视觉语言模型中的多模态可靠性问题，重点关注复杂场景与分布变化条件下视觉与语言信息的有效利用。该研究旨在提升模型的视觉语言理解能力、泛化性能与预测可靠性。"} as Record<string, string>)[pub.id] ?? pub.summary,
